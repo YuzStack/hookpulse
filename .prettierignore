@@ -1,0 +1,8 @@
+# Ignore everything in these directories & files
+node_modules
+dist
+build
+coverage
+.next
+next-env.d.ts
+.env

@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "type": "command",
+        "command": "npx prettier --write '**/*.{ts,tsx,json,md}' --ignore-unknown && npx tsc --noEmit"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "type": "command",
+        "command": "node -e \"let d=''; process.stdin.on('data', c => d+=c); process.stdin.on('end', () => { if (/rm\\s+-rf|migrate\\s+reset\\s+--force/.test(d)) { console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: 'Blocked destructive shell command' } })); } });\""
+      }
+    ]
+  }
+}

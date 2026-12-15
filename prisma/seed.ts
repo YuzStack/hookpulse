@@ -2,7 +2,7 @@ import 'dotenv/config';
 
 import { PrismaPg } from '@prisma/adapter-pg';
 
-import { PrismaClient, ReplayStatus } from '../generated/prisma/client';
+import { Prisma, PrismaClient, ReplayStatus } from '@/generated/prisma/client';
 
 const connectionString = process.env['DATABASE_URL'];
 
@@ -86,7 +86,7 @@ const main = async () => {
       method: 'POST',
       headers: { 'content-type': 'text/plain', 'x-event': 'health.ping' },
       rawBody: 'ping from hookpulse',
-      payload: null,
+      payload: Prisma.DbNull,
       queryParams: { source: 'seed' },
       contentType: 'text/plain',
     },
@@ -96,7 +96,7 @@ const main = async () => {
       method: 'POST',
       headers: { 'content-type': 'text/plain', 'x-event': 'health.ping' },
       rawBody: 'ping from hookpulse',
-      payload: null,
+      payload: Prisma.DbNull,
       queryParams: { source: 'seed' },
       contentType: 'text/plain',
     },
@@ -169,7 +169,7 @@ const main = async () => {
       attemptNumber: 1,
       requestHeaders: { 'content-type': 'text/plain' },
       responseStatus: null,
-      responseHeaders: null,
+      responseHeaders: Prisma.DbNull,
       responseBody: null,
       error: 'Blocked unsafe loopback target',
       completedAt: new Date(),
@@ -182,7 +182,7 @@ const main = async () => {
       attemptNumber: 1,
       requestHeaders: { 'content-type': 'text/plain' },
       responseStatus: null,
-      responseHeaders: null,
+      responseHeaders: Prisma.DbNull,
       responseBody: null,
       error: 'Blocked unsafe loopback target',
       completedAt: new Date(),

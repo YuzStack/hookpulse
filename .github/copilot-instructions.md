@@ -25,3 +25,4 @@
 - **Type Imports:** Always separate type imports using `import type { ... }`. Never import runtime Prisma values/enums into `'use client'` components.
 - **Quotes & Coercion:** Single quotes (`'`) for JS/TS and JSX attributes. Always use explicit casting (`Number(val)`, `Boolean(val)`, `String(num)`).
 - **Forms:** Prefer uncontrolled forms with `useRef<HTMLFormElement>(null)`, `FormData`, and `useTransition` over multi-state controlled inputs.
+- **Path Aliases (`@/*`):** Always use the `@/*` import alias (e.g., `@/lib/prisma`, `@/generated/prisma/client`, `@/features/...`, `@/types/...`) for all cross-folder imports. Never use relative parent traversal (`../` or `../../`).

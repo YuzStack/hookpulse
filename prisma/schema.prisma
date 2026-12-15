@@ -5,9 +5,69 @@
 
 generator client {
   provider = "prisma-client"
-  output   = "../app/generated/prisma"
+  output   = "../generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+enum ReplayStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  BLOCKED
+}
+
+model Endpoint {
+  id          String         @id @default(uuid())
+  name        String
+  slug        String         @unique
+  description String?
+  secret      String?
+  enabled     Boolean        @default(true)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  events      WebhookEvent[]
+
+  @@index([enabled])
+}
+
+model WebhookEvent {
+  id            String          @id @default(uuid())
+  endpointId    String
+  endpoint      Endpoint        @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+  sourceEventId String?
+  method        String          @default("POST")
+  headers       Json
+  rawBody       String          @db.Text
+  payload       Json?
+  queryParams   Json?
+  contentType   String?
+  receivedAt    DateTime        @default(now())
+  attempts      ReplayAttempt[]
+
+  @@unique([endpointId, sourceEventId])
+  @@index([endpointId, receivedAt])
+  @@index([receivedAt])
+}
+
+model ReplayAttempt {
+  id              String       @id @default(uuid())
+  eventId         String
+  event           WebhookEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  targetUrl       String
+  status          ReplayStatus
+  attemptNumber   Int          @default(1)
+  requestHeaders  Json?
+  responseStatus  Int?
+  responseHeaders Json?
+  responseBody    String?      @db.Text
+  error           String?
+  startedAt       DateTime     @default(now())
+  completedAt     DateTime?
+
+  @@index([eventId, attemptNumber])
+  @@index([status, startedAt])
+  @@index([startedAt])
 }
